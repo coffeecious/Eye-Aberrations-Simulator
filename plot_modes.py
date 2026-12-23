@@ -1,15 +1,10 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-from zernike import MODES
+from zernike import MODES, make_pupil_grid
 
 N = 512  # number of grid points across the pupil diameter
-x = np.linspace(-1, 1, N)
-X, Y = np.meshgrid(x, x)
-
-rho = np.sqrt(X**2 + Y**2)
-theta = np.arctan2(Y, X)
-pupil = rho <= 1
+rho, theta, pupil = make_pupil_grid(N)
 
 fig, axes = plt.subplots(2, 3, figsize=(12, 7), layout="constrained")
 
