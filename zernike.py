@@ -40,3 +40,12 @@ MODES = {
     (3, 1): ("Horizontal coma", horizontal_coma),
     (4, 0): ("Primary spherical", primary_spherical),
 }
+
+def make_pupil_grid(N):
+    """Return rho, theta and the boolean pupil mask on an N x N grid."""
+    x = np.linspace(-1, 1, N)
+    X, Y = np.meshgrid(x, x)
+    rho = np.sqrt(X**2 + Y**2)
+    theta = np.arctan2(Y, X)
+    pupil = rho <= 1
+    return rho, theta, pupil
